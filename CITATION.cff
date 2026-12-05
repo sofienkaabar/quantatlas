@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the software and its accompanying Consona manuscript when used in research."
+title: "QuantAtlas: Consona regression and forecasting software"
+type: software
+version: 0.2.0
+authors:
+  - family-names: Kaabar
+    given-names: Sofien
+    affiliation: Quant Atlas
+    email: skaabar@quant-atlas.com
+url: https://www.quant-atlas.com/
+license: BSD-3-Clause
+preferred-citation:
+  type: report
+  title: "Consona: Agreement-Weighted Nonlinear Regression with Controlled Extrapolation"
+  authors:
+    - family-names: Kaabar
+      given-names: Sofien
+      affiliation: Quant Atlas
+  institution:
+    name: Quant Atlas
+  year: 2026

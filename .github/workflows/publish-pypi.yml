@@ -1,0 +1,29 @@
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download the published distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*.whl' --pattern '*.tar.gz' --pattern SHA256SUMS.txt --dir dist
+          cd dist
+          sha256sum --check --ignore-missing SHA256SUMS.txt
+          test "$(find . -maxdepth 1 \( -name '*.whl' -o -name '*.tar.gz' \) | wc -l)" -eq 2
+          rm SHA256SUMS.txt
+      - name: Publish the verified files
+        uses: pypa/gh-action-pypi-publish@release/v1
