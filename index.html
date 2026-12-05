@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>QuantAtlas and Consona &#8212; QuantAtlas 0.2.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Python API" href="api.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="quantatlas-and-consona">
+<h1>QuantAtlas and Consona<a class="headerlink" href="#quantatlas-and-consona" title="Link to this heading">¶</a></h1>
+<p>Consona fits an affine trend and a nonlinear correction using dense
+numerical inputs. It penalizes correction features using their residual
+associations across training partitions. Outside the range observed
+along each input coordinate, the correction fades toward zero.</p>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">sofienkaabar</span><span class="o">/</span><span class="n">quantatlas</span><span class="o">/</span><span class="n">releases</span><span class="o">/</span><span class="n">download</span><span class="o">/</span><span class="n">v0</span><span class="mf">.2.0</span><span class="o">/</span><span class="n">quantatlas</span><span class="o">-</span><span class="mf">0.2.0</span><span class="o">-</span><span class="n">py3</span><span class="o">-</span><span class="n">none</span><span class="o">-</span><span class="nb">any</span><span class="o">.</span><span class="n">whl</span>
+</pre></div>
+</div>
+<p>The PDF report, wheel, source distribution, and replication archive are available at <a class="reference external" href="https://github.com/sofienkaabar/quantatlas/releases/latest">https://github.com/sofienkaabar/quantatlas/releases/latest</a>. Python 3.10 or later and
+scikit-learn 1.7 or later are required. The validation record lists the
+specific versions used for the release checks.</p>
+</section>
+<section id="quick-start">
+<h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_diabetes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quantatlas</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConsonaRegressor</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_diabetes</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">Xtr</span><span class="p">,</span> <span class="n">Xte</span><span class="p">,</span> <span class="n">ytr</span><span class="p">,</span> <span class="n">yte</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ConsonaRegressor</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xtr</span><span class="p">,</span> <span class="n">ytr</span><span class="p">)</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xte</span><span class="p">)</span>
+<span class="n">affine</span><span class="p">,</span> <span class="n">nonlinear</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_components</span><span class="p">(</span><span class="n">Xte</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The last line returns components in response units. Their sum recovers
+the prediction to floating-point tolerance. Agreement scores describe
+the selected basis coordinates. They are not probabilities of feature
+relevance, confidence levels or causal effects.</p>
+</section>
+<section id="architecture">
+<h2>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">¶</a></h2>
+<p>Consona projects coordinate splines, pairwise products, and radial
+features off the affine design. It screens those columns and estimates
+agreement weights. A generalized ridge solve fits the retained columns
+and the affine term together. Prediction adds the two fitted components.</p>
+</section>
+<section id="practical-validation">
+<h2>Practical validation<a class="headerlink" href="#practical-validation" title="Link to this heading">¶</a></h2>
+<p>The default CV assumes exchangeable observations. Pass groups to
+ConsonaRegressor for grouped integer CV. For timestamped or serial data
+pass a chronological splitter with appropriate horizon gaps and independently
+enforce label maturity when timestamps are irregular or rows have been
+filtered. The algorithm takes features as supplied and cannot infer
+whether they would be known at prediction time.</p>
+<p>Put imputation and category encoding inside the validation folds. Use
+FixedConsonaRegressor inside a pipeline with external GridSearchCV or
+RandomizedSearchCV when fitting preprocessing or tuning the penalty in
+the same procedure. Sparse matrices and native missing values are outside
+the dense numerical interface. The companion examples exercise grouped
+and chronological use and external preprocessing.</p>
+<p>Use FixedConsonaRegressor to set alpha, shrinkage, bandwidth and taper
+explicitly. Set shrinkage=0 to use the same penalty on all retained
+nonlinear features.
+The experimental namespace exposes separate affine, base nonlinear and
+extra agreement penalties and repeated or chronological partitions.
+The experimental option penalty=”evidence” applies a monotone remapping
+of the agreement score within each partition. Both weights use the same
+residual moments.</p>
+</section>
+<section id="use-and-limitations">
+<h2>Use and limitations<a class="headerlink" href="#use-and-limitations" title="Link to this heading">¶</a></h2>
+<p>On the original domain-balanced benchmark, Consona scored 0.4960 NRMSE,
+ridge 0.5446, and Extra Trees 0.4564. The phase-two and final studies show
+a benefit from adaptive shrinkage in some controlled signals, with limited
+evidence of incremental real-data benefit over well-tuned uniform shrinkage.
+Results and their weighting conventions appear in the full manuscript.</p>
+<p>The taper assumes the fitted affine model is a sensible fallback. It
+does not detect every unusual combination within the training box or
+repair a structural change in the affine relationship. The raw training
+bank grows quadratically with input dimension. Check memory and tuning
+time on your own workload before using many predictors or frequent refits.
+The release skips unselected quadratic and radial columns at prediction.</p>
+</section>
+<section id="reproducibility-citation-and-license">
+<h2>Reproducibility, citation and license<a class="headerlink" href="#reproducibility-citation-and-license" title="Link to this heading">¶</a></h2>
+<p>The companion archive carries the manuscript, source, table and figure code,
+protocols, case metrics, tutorial and environment versions. Original data
+come from their cited repositories. The complete acquisition and replay
+steps appear in REPLICATION.rst.</p>
+<p>Cite Sofien Kaabar, CFA (2026), Consona: Agreement-Weighted Nonlinear
+Regression with Controlled Extrapolation, Quant Atlas technical report,
+and QuantAtlas 0.2.0 for the software. See CITATION.cff. The software
+retains the BSD 3-Clause license in LICENSE.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="#">QuantAtlas</a></h1>
+
+
+
+<p class="blurb">Consona regression</p>
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="#">Documentation overview</a><ul>
+      <li>Next: <a href="api.html" title="next chapter">Python API</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.0.4</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

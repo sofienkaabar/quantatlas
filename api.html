@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Python API &#8212; QuantAtlas 0.2.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="QuantAtlas and Consona" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="python-api">
+<h1>Python API<a class="headerlink" href="#python-api" title="Link to this heading">¶</a></h1>
+<section id="consona">
+<h2>Consona<a class="headerlink" href="#consona" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="quantatlas.ConsonaRegressor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quantatlas.</span></span><span class="sig-name descname"><span class="pre">ConsonaRegressor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alphas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1e-05,</span> <span class="pre">0.001,</span> <span class="pre">0.1,</span> <span class="pre">10.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shrinkages</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">1.0,</span> <span class="pre">10.0,</span> <span class="pre">1000000.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandwidths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.3,</span> <span class="pre">3.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_features</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_knots</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_centers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">48</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'marginal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2718</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.ConsonaRegressor" title="Link to this definition">¶</a></dt>
+<dd><p>Select Consona penalties and radial bandwidth by cross-validation.</p>
+<p>An integer cv uses shuffled folds, grouped when fit receives groups.
+For forecasting, pass a chronological splitter that respects when labels
+become available. Each fold fits its own basis and screen.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cv</strong> (<em>int</em><em>, </em><em>splitter</em><em> or </em><em>iterable</em><em> of </em><em>index pairs</em><em>, </em><em>default=3</em>) – Inner splits for choosing the configuration with lowest mean fold MSE.</p></li>
+<li><p><strong>alphas</strong> (<em>sequences</em><em> of </em><em>float</em>) – Candidate values for the corresponding FixedConsonaRegressor settings.</p></li>
+<li><p><strong>shrinkages</strong> (<em>sequences</em><em> of </em><em>float</em>) – Candidate values for the corresponding FixedConsonaRegressor settings.</p></li>
+<li><p><strong>bandwidths</strong> (<em>sequences</em><em> of </em><em>float</em>) – Candidate values for the corresponding FixedConsonaRegressor settings.</p></li>
+<li><p><strong>max_features</strong> – Passed to FixedConsonaRegressor.</p></li>
+<li><p><strong>n_knots</strong> – Passed to FixedConsonaRegressor.</p></li>
+<li><p><strong>n_centers</strong> – Passed to FixedConsonaRegressor.</p></li>
+<li><p><strong>mode</strong> – Passed to FixedConsonaRegressor.</p></li>
+<li><p><strong>taper</strong> – Passed to FixedConsonaRegressor.</p></li>
+<li><p><strong>random_state</strong> – Passed to FixedConsonaRegressor.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="quantatlas.ConsonaRegressor.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.ConsonaRegressor.fit" title="Link to this definition">¶</a></dt>
+<dd><p>Tune on the supplied data and refit the selected configuration.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quantatlas.ConsonaRegressor.predict">
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.ConsonaRegressor.predict" title="Link to this definition">¶</a></dt>
+<dd><p>Predict the response for each row in X.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quantatlas.ConsonaRegressor.predict_components">
+<span class="sig-name descname"><span class="pre">predict_components</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.ConsonaRegressor.predict_components" title="Link to this definition">¶</a></dt>
+<dd><p>Return the fitted affine prediction and tapered nonlinear correction.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quantatlas.FixedConsonaRegressor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quantatlas.</span></span><span class="sig-name descname"><span class="pre">FixedConsonaRegressor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shrinkage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandwidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_features</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_knots</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_centers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">48</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'marginal'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2718</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.FixedConsonaRegressor" title="Link to this definition">¶</a></dt>
+<dd><p>Fit an affine trend and a screened nonlinear correction.</p>
+<p>The correction uses splines, quadratic products, and radial features.
+Residual associations across three partitions set each feature’s additional
+ridge penalty. Set shrinkage=0 for uniform nonlinear shrinkage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>alpha</strong> (<em>float</em><em>, </em><em>default=0.01</em>) – Base nonlinear ridge penalty. The affine slopes use 0.01 * alpha.</p></li>
+<li><p><strong>shrinkage</strong> (<em>float</em><em>, </em><em>default=1.0</em>) – Multiplier for the agreement penalty.</p></li>
+<li><p><strong>bandwidth</strong> (<em>float</em><em>, </em><em>default=1.0</em>) – Width parameter for the Gaussian radial features.</p></li>
+<li><p><strong>max_features</strong> (<em>int</em><em>, </em><em>default=128</em>) – Maximum number of nonlinear features to retain.</p></li>
+<li><p><strong>n_knots</strong> (<em>int</em><em>, </em><em>default=8</em>) – Minimum number of knots in each coordinate spline.</p></li>
+<li><p><strong>n_centers</strong> (<em>int</em><em>, </em><em>default=48</em>) – Maximum number of training rows to use as radial centers.</p></li>
+<li><p><strong>mode</strong> (<em>{&quot;marginal&quot;</em><em>, </em><em>&quot;replicated&quot;}</em><em>, </em><em>default=&quot;marginal&quot;</em>) – Rank nonlinear features by their squared mean residual association or
+by their positive cross-partition association.</p></li>
+<li><p><strong>taper</strong> (<em>bool</em><em>, </em><em>default=True</em>) – Attenuate the nonlinear correction outside the training box.</p></li>
+<li><p><strong>random_state</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default=2718</em>) – Seed for radial centers and training partitions.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="quantatlas.FixedConsonaRegressor.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.FixedConsonaRegressor.fit" title="Link to this definition">¶</a></dt>
+<dd><p>Fit to a dense numerical feature matrix and a single response.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quantatlas.FixedConsonaRegressor.predict">
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.FixedConsonaRegressor.predict" title="Link to this definition">¶</a></dt>
+<dd><p>Predict the response for each row in X.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quantatlas.FixedConsonaRegressor.predict_components">
+<span class="sig-name descname"><span class="pre">predict_components</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.FixedConsonaRegressor.predict_components" title="Link to this definition">¶</a></dt>
+<dd><p>Return the affine prediction and nonlinear correction in target units.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="experimental-estimator">
+<h2>Experimental estimator<a class="headerlink" href="#experimental-estimator" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="quantatlas.experimental.ExperimentalConsonaRegressor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quantatlas.experimental.</span></span><span class="sig-name descname"><span class="pre">ExperimentalConsonaRegressor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha_affine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_nonlinear</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha_agreement</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">penalty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'uniform'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partition</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'reference'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_partitions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_repeats</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">purge</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bandwidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_features</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2718</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.experimental.ExperimentalConsonaRegressor" title="Link to this definition">¶</a></dt>
+<dd><p>Fixed experimental penalties. Use an outer CV pipeline to tune them.</p>
+<p>Blocked partitions interpret row order as time order. Purge is a row
+count removed before each block boundary. Callers must verify maturity
+using actual label timestamps for irregular series.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quantatlas.experimental.ExperimentalConsonaRegressor.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.experimental.ExperimentalConsonaRegressor.fit" title="Link to this definition">¶</a></dt>
+<dd><p>Fit the basis and apply the configured nonlinear penalty.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quantatlas.experimental.ExperimentalConsonaRegressor.predict">
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quantatlas.experimental.ExperimentalConsonaRegressor.predict" title="Link to this definition">¶</a></dt>
+<dd><p>Predict the response for each row in X.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">QuantAtlas</a></h1>
+
+
+
+<p class="blurb">Consona regression</p>
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Python API</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="previous chapter">QuantAtlas and Consona</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.0.4</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/api.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
