@@ -11,11 +11,11 @@ Installation
 
 ::
 
-   python -m pip install https://github.com/sofienkaabar/quantatlas/releases/download/v0.2.0/quantatlas-0.2.0-py3-none-any.whl
+   python -m pip install quantatlas
 
-The PDF report, wheel, source distribution, and replication archive are available at https://github.com/sofienkaabar/quantatlas/releases/latest. Python 3.10 or later and
-scikit-learn 1.7 or later are required. The validation record lists the
-specific versions used for the release checks.
+QuantAtlas requires Python 3.10 or later and scikit-learn 1.7 or later.
+The PDF report, wheel, source distribution, and replication archive
+are available at https://github.com/sofienkaabar/quantatlas/releases/latest.
 
 Quick start
 -----------
